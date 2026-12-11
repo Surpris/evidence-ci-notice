@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private request / 非公開での依頼
+    url: https://github.com/Surpris
+    about: Issues are public. To ask privately, use the contact information on this GitHub profile. / Issue は公開されます。非公開で依頼するときは、このプロフィールの連絡先へ。

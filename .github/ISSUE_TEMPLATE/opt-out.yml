@@ -1,0 +1,54 @@
+name: Opt-out request
+description: Ask to exclude repositories or accounts from the evidence-ci study / evidence-ci の収集から除外する依頼
+title: "Opt-out request"
+labels: ["opt-out"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to ask us to exclude repositories or accounts from the evidence-ci study. See the [README](https://github.com/Surpris/evidence-ci-notice/blob/main/README.md) for what is excluded.
+        除外の対象は [README](https://github.com/Surpris/evidence-ci-notice/blob/main/README_ja.md) をご覧ください。
+
+        **Issues in this repository are public.** Everything you write here can be read by anyone. If you prefer to ask privately, contact us through the [GitHub profile](https://github.com/Surpris) instead. Requests about a git identity (a name or email address on commits) that is not linked to a GitHub account are accepted only through that private contact. Please do not write email addresses here.
+        この Issue は公開されます。非公開で依頼したいときは、[GitHub のプロフィール](https://github.com/Surpris)の連絡先へご連絡ください。GitHub のアカウントに結びつかない git の身元(コミットの名前・メールアドレス)についての依頼は、その連絡先だけで受け付けます。メールアドレスはここに書かないでください。
+
+        Please fill in at least one of the first two fields. We do not ask for your name, email address, or any proof of identity. Filing from the account concerned is normally enough.
+  - type: textarea
+    id: repositories
+    attributes:
+      label: Repositories to exclude / 除外するリポジトリ
+      description: |
+        One repository per line, in the form `owner/repo`. All records of these repositories are excluded.
+        1 行に 1 つ、`owner/repo` の形で書いてください。
+      placeholder: |
+        example-org/example-repo
+    validations:
+      required: false
+  - type: textarea
+    id: accounts
+    attributes:
+      label: Accounts or organizations to exclude / 除外するアカウント・組織
+      description: |
+        One GitHub account or organization per line. Both are excluded - all repositories owned by it, and the activity of that account in other people's repositories (pull requests, commits, CI runs). For a bot or agent account, the operator should ask.
+        1 行に 1 つ、GitHub のアカウント名または組織名を書いてください。そのアカウント・組織が所有するすべてのリポジトリと、他の人のリポジトリにあるそのアカウントの活動(pull request・コミット・CI の実行)の両方を除きます。bot・エージェントのアカウントは、運営者から依頼してください。
+      placeholder: |
+        example-user
+        example-org
+    validations:
+      required: false
+  - type: checkboxes
+    id: relationship
+    attributes:
+      label: Your relationship (optional) / あなたとの関係(任意)
+      options:
+        - label: It is my own account / 自分のアカウントです
+        - label: I am an owner or admin of the organization / 組織のオーナーまたは管理者です
+        - label: I am a maintainer of the repository / リポジトリのメンテナです
+        - label: I operate the bot or agent account / bot・エージェントのアカウントの運営者です
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional) / 備考(任意)
+      description: Anything else we should know. Do not include personal data. / 補足があれば書いてください。個人を示す情報は書かないでください。
+    validations:
+      required: false
