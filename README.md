@@ -15,7 +15,12 @@ The study is run by [Surpris](https://github.com/Surpris). The GitHub profile is
 ## What is collected
 
 - Public repositories only. For a recent time window set per repository, we collect CI run and job records (including workflow, job, and step names), and the metadata of pull requests and commits.
-- Data is collected through the GitHub REST API. Requests are sent serially and kept within the rate limits.
+- To select the repositories in this study, we read public information about a larger set of candidate repositories (about 1,200, or more if these are not enough). The candidates come from a public dataset (AIDev) and from GitHub search. We read the repository information, the list of pull requests and the commits of some of them, the number of CI runs, and whether configuration files for coding agents exist. We keep only the repository name, the type of owner, counts and the size category, and the reason a candidate was not selected. We do not keep records of individual pull requests or their authors. These records are not published and are deleted at the same time as the raw data. Opt-out requests apply to the candidates as well.
+- Run, job, pull request, and commit data, and the CI logs described below, are collected through the GitHub REST API. Requests are sent serially and kept within the rate limits. The only other things fetched from the repositories in this study are the configuration files and the temporary clone described below; the clone is fetched with git.
+- For a limited number of failed jobs, the CI log is read to classify whether the failure came from the environment (for example, a network failure or a problem with the runner). The log text is not stored. Only the name of the category is kept.
+- To find out how merges are controlled, we read the configuration of the repositories in this study (workflow definitions, branch protection and merge queue settings, CONTRIBUTING, and CODEOWNERS). The text of the files is not kept. We keep whether each setting exists and its kind, a few setting values (such as whether a branch must be up to date before merging, the number of required checks, and which events start the workflows), whether CONTRIBUTING contains certain terms, and when the settings were changed.
+- To set the thresholds for this inference, we read the branch protection settings of the candidates described above that were not selected for [targets.md](targets.md). For up to 60 of them, we also read the merge queue settings and a small number of recent merged pull requests (about 20 per repository). We keep only aggregate counts and a list of ratios that does not show which repository each one came from. The per-repository working records are deleted once the thresholds are set. Opt-out requests apply to these repositories as well.
+- For some pairs of merged pull requests, the commits are temporarily cloned to check whether the two changes merge without a textual conflict. No code from the repository is run. Only the result is kept (they merge, they conflict, or it could not be determined, with the kind of reason), and the clone is deleted afterwards.
 
 ## Repositories in this study
 
@@ -29,6 +34,7 @@ The repositories are selected before collection starts and listed in [targets.md
 
 - Account names, personal names, and email addresses are replaced by a keyed hash (HMAC) when the data is collected. The original values are not stored. The key is kept outside the data and is destroyed when the raw data is deleted.
 - Free text, such as pull request bodies and commit messages, is read only to extract traces of coding agents and numeric features. The text is discarded right after that and is not stored.
+- The text of CI logs and the cloned commits are not stored (see "What is collected").
 - Accounts that are bots or coding agents are kept under their own names, because the results are broken down by agent.
 
 ## Outputs
@@ -54,6 +60,8 @@ You can ask us to exclude the following. Requests are free of charge and need no
 For an organization, the repositories it owns are excluded. The activity of an individual member in other people's repositories is excluded when that member asks.
 
 The exclusion applies to future collection, raw data, and derived data. For published datasets, we release a new version without the excluded records. A paper that has already been published cannot be changed, so its numbers stay as they are. The excluded records are left out of later versions of the dataset and of later papers.
+
+Public identifiers of excluded activity (commit SHAs and pull request numbers) may remain in our private raw data as references from records we keep, for example when an excluded commit is the parent of someone else's commit. We do not keep the author, time, or content of the excluded activity.
 
 To keep excluding records in later collection, we keep the list of excluded targets in a private place, even after the raw data is deleted. The list holds only repository names, account and organization names, and hash values of git identities, and no record of activity. The original values of git identities are not recorded.
 
